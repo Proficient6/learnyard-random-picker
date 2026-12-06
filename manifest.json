@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "LearnYard DSA Random Picker",
+  "version": "1.0",
+  "description": "Pick a random DSA question from LearnYard based on difficulty and completion status.",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pick Random DSA Question"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://learnyard.com/practice/dsa*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

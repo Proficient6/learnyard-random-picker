@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnYard Random Picker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DSA Random Picker</h1>
+      <span id="stats" class="stats">Scanning page...</span>
+    </header>
+
+    <div id="wrong-page" class="notice hidden">
+      <p>Open the LearnYard DSA sheet to pick a question.</p>
+      <a href="https://learnyard.com/practice/dsa" target="_blank" class="btn secondary">
+        Go to LearnYard DSA ↗
+      </a>
+    </div>
+
+    <div id="controls" class="hidden">
+        <div class="filter-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="All">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+    </div>
+
+    <div class="filter-group">
+        <label>Exclude Topics</label>
+        <div id="topic-exclusions" class="topic-list"></div>
+    </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="unsolved-only" checked />
+        <span>Unsolved questions only</span>
+      </label>
+
+      <button id="pick-btn" class="btn primary">Pick Random Question</button>
+
+      <div id="result-card" class="result-card hidden">
+        <div class="result-meta">
+          <span id="res-difficulty" class="badge">Medium</span>
+          <span id="res-status" class="status-tag">Unsolved</span>
+        </div>
+        <h2 id="res-title">Question Title</h2>
+        <div class="result-actions">
+          <a id="open-link" href="#" target="_blank" class="btn primary small">Open Problem ↗</a>
+          <button id="locate-btn" class="btn secondary small">Locate on Page</button>
+        </div>
+      </div>
+
+      <p id="empty-msg" class="empty-msg hidden">
+        No questions match your current filters. Try expanding topics on the page first.
+      </p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
